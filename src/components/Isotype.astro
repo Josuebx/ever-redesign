@@ -1,0 +1,19 @@
+---
+// EVER isotype — the three bars of the logo mark (proportions measured from logomerke.png)
+interface Props { class?: string; animate?: boolean }
+const { class: cls = '', animate = false } = Astro.props;
+---
+<svg class={`isotype ${animate ? 'isotype--anim' : ''} ${cls}`} viewBox="0 0 346 372" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="346" height="77" rx="5" />
+  <rect x="0" y="147" width="246" height="77" rx="5" />
+  <rect x="0" y="295" width="346" height="77" rx="5" />
+</svg>
+<style>
+  .isotype { display: block; fill: currentColor; overflow: visible; }
+  .isotype rect { transform-box: fill-box; transform-origin: left center; }
+  :global(.js) .isotype--anim rect { transform: scaleX(0); transition: transform 1.4s var(--ease); }
+  :global(.js) .isotype--anim rect:nth-child(2) { transition-delay: .15s; }
+  :global(.js) .isotype--anim rect:nth-child(3) { transition-delay: .3s; }
+  :global(.js .in) .isotype--anim rect, :global(.js) .isotype--anim:global(.in) rect { transform: scaleX(1); }
+  .isotype { width: 100%; height: auto; }
+</style>

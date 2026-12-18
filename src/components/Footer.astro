@@ -1,0 +1,78 @@
+---
+import Logo from './Logo.astro';
+import { services, offices } from '../data/site';
+const year = 2026;
+---
+<footer class="ftr on-dark">
+  <div class="wrap">
+    <div class="ftr-top">
+      <p class="ftr-claim">Vi tar oss av regnskapet,<br /><em>du konsentrerer deg om driften.</em></p>
+      <a class="btn" href="tel:+4775506970">Ring oss <span class="arr">→</span></a>
+    </div>
+
+    <div class="ftr-grid">
+      <div class="ftr-brand">
+        <a href="/" class="ftr-logo" aria-label="EVER — til forsiden"><Logo /></a>
+        <p class="muted-l">Regnskap, lønn og rådgivning for små og mellomstore bedrifter.</p>
+      </div>
+      <div>
+        <h3 class="ftr-h">Tjenester</h3>
+        <ul>{services.map((s) => <li><a href={`/tjenester#${s.id}`} class="link-u">{s.title}</a></li>)}</ul>
+      </div>
+      <div>
+        <h3 class="ftr-h">Vi er EVER</h3>
+        <ul>
+          <li><a class="is-empty">Om oss</a></li>
+          <li><a class="is-empty">Kontakt oss</a></li>
+          <li><a class="is-empty">Nyheter</a></li>
+          <li><a href="/kundehistorier" class="link-u">Kundehistorier</a></li>
+          <li><a class="is-empty">Karriere</a></li>
+          <li><a class="is-empty">Personvern</a></li>
+        </ul>
+      </div>
+      {offices.map((o) => (
+        <div>
+          <h3 class="ftr-h">EVER {o.city}</h3>
+          <address>
+            {o.street}<br />{o.zip}<br />
+            <a href={`tel:${o.tel}`} class="link-u">T: {o.phone}</a><br />
+            <a href={`mailto:${o.email}`} class="link-u">E: {o.email}</a><br />
+            <span class="muted-l">Org nr: {o.org}</span>
+          </address>
+        </div>
+      ))}
+    </div>
+
+    <div class="ftr-certs">
+      <span class="ftr-h">Sertifisert av</span>
+      <img src="/img/partner-premium.png" alt="PowerOffice Premium Partner" loading="lazy" />
+      <img src="/img/partner-tripletex.png" alt="Tripletex" loading="lazy" />
+      <img src="/img/partner-rn.png" alt="Regnskap Norge" loading="lazy" />
+    </div>
+
+    <div class="ftr-bottom">
+      <span>© {year} EVER AS</span>
+      <span>Konseptforslag — redesign av ever.no</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--ink); padding: clamp(72px, 9vw, 120px) 0 32px; }
+  .ftr-top { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; padding-bottom: clamp(48px, 6vw, 80px); border-bottom: 1px solid rgba(255,255,255,.2); }
+  .ftr-claim { font-family: var(--serif); font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.05; letter-spacing: -.02em; margin: 0; }
+  .ftr-claim em { color: var(--turkis-lys); }
+  .ftr-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 40px; padding-block: 56px; }
+  .ftr-logo { display: block; height: 34px; margin-bottom: 18px; color: var(--white); }
+  .ftr-h { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.6); margin: 0 0 16px; }
+  .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+  .ftr a.is-empty { color: rgba(255,255,255,.85); }
+  address { font-style: normal; font-size: 15px; line-height: 1.8; }
+  .muted-l { color: rgba(255,255,255,.65); font-size: 14px; }
+  .ftr-certs { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; padding-block: 28px; border-top: 1px solid rgba(255,255,255,.2); }
+  .ftr-certs .ftr-h { margin: 0; }
+  .ftr-certs img { height: 34px; width: auto; opacity: .85; transition: opacity .3s; }
+  .ftr-certs img:hover { opacity: 1; }
+  .ftr-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: rgba(255,255,255,.6); padding-top: 24px; border-top: 1px solid rgba(255,255,255,.2); }
+  @media (max-width: 980px) { .ftr-grid { grid-template-columns: 1fr 1fr; } .ftr-brand { grid-column: 1 / -1; } }
+</style>

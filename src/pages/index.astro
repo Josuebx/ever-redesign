@@ -1,0 +1,461 @@
+---
+import Base from '../layouts/Base.astro';
+import Isotype from '../components/Isotype.astro';
+import { offices, srcset, img } from '../data/site';
+import { stories } from '../data/stories';
+
+const intents = [
+  { n: '01', q: 'Bytte regnskapsfører?', a: 'Vi tar oss av regnskapet og du kan konsentrere deg om driften.', href: '#kom-i-gang', cta: 'Slik bytter du' },
+  { n: '02', q: 'Behov for finansrådgivning?', a: 'Vi hjelper deg å ta de rette valgene og du kan konsentrere deg om driften.', href: '/tjenester#radgivning', cta: 'Se rådgivning' },
+  { n: '03', q: 'Starte ny bedrift?', a: 'Vi tar oss av papirarbeidet og du kan konsentrere deg om driften.', href: '/tjenester#regnskap', cta: 'Se regnskap og lønn' },
+];
+
+const help = [
+  { n: '01', t: 'Bokføring og avstemming', d: 'Vi håndterer alt av daglig regnskap, inkludert bilagsføring, kontoavstemming og løpende økonomisk rapportering.', img: 'enter-desk', href: '/tjenester#regnskap' },
+  { n: '02', t: 'Lønn og HR', d: 'Lønnskjøring, feriepenger, sykepenger og personaladministrasjon – dine ansatte får korrekt lønn til rett tid.', img: 'annas-phone', href: '/tjenester#regnskap' },
+  { n: '03', t: 'Årsoppgjør og skattemelding', d: 'Årsregnskapet og skattemeldingen leveres korrekt og til rett tid, så du unngår unødvendige bøter og gebyrer.', img: 'designa-screen', href: '/tjenester#regnskap' },
+  { n: '04', t: 'Økonomisk rådgivning', d: 'Strategisk rådgivning for å forbedre din bedrifts lønnsomhet og vekstpotensial.', img: 'advisors-sofa', href: '/tjenester#radgivning' },
+];
+
+const featured = stories[0];
+const side = stories.slice(1, 4);
+
+const news = [
+  { date: '7. april 2026', t: 'Advarsel: Økt risiko ved bruk av deltidsansatte til ekstravakter og merarbeid' },
+  { date: '15. januar 2026', t: 'Ny ordning for utleggstrekk' },
+  { date: '7. mai 2025', t: 'Register over reelle rettighetshavere' },
+];
+---
+<Base title="Regnskapsfører i Trondheim og Bodø | EVER AS">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="masthead" data-reveal>
+        <span>Regnskap · Lønn · Rådgivning</span>
+        <span class="mh-mid">Trondheim &amp; Bodø</span>
+        <span>Over 1 000 kunder</span>
+      </div>
+
+      <h1 class="display hero-h1" data-reveal>Din regnskapsfører i <br class="br-d" />Trondheim <em>og</em> Bodø.</h1>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-sub" data-reveal style="--d:.15s">
+            <p class="lead">Personlig oppfølging, bred økonomisk kompetanse og effektive systemer – for små og mellomstore bedrifter.</p>
+            <div class="hero-cta">
+              <a class="btn" href="#kom-i-gang">Bli kunde hos oss <span class="arr">→</span></a>
+              <a class="btn btn--ghost" href="/tjenester">Våre tjenester</a>
+            </div>
+          </div>
+        </div>
+        <figure class="hero-fig" data-reveal="clip">
+          <div class="media hero-media">
+            <img src={img('team-lounge')} srcset={srcset('team-lounge')} sizes="(max-width: 900px) 100vw, 46vw" alt="Rådgivere fra EVER i samtale med kunder i lounge" fetchpriority="high" />
+          </div>
+          <figcaption><span class="serif-italic">Personlig oppfølging</span> — et dedikert team av erfarne rådgivere for hver kunde.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Intent routing: the three questions from the current hero slider, all visible at once -->
+      <nav class="intents" aria-label="Hva trenger du hjelp med?">
+        {intents.map((it, i) => (
+          <a href={it.href} class="intent" data-reveal style={`--d:${i * 0.08}s`}>
+            <span class="intent-n">{it.n}</span>
+            <span class="intent-q">{it.q}</span>
+            <span class="intent-a">{it.a}</span>
+            <span class="intent-cta">{it.cta} <span class="arr">→</span></span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <!-- ============ PARTNERS ============ -->
+  <section class="partners bg-navy on-dark" aria-label="Sertifiseringer">
+    <div class="wrap partners-row">
+      <p class="kicker">Sertifisert av</p>
+      <ul>
+        <li><img src="/img/partner-premium.png" alt="PowerOffice Premium Partner" loading="lazy" /></li>
+        <li><img src="/img/partner-tripletex.png" alt="Tripletex" loading="lazy" /></li>
+        <li><img src="/img/partner-rn.png" alt="Regnskap Norge" loading="lazy" /></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ HVORFOR ============ -->
+  <section class="section why">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span class="num">01</span> Hvorfor velge oss</p>
+        <p class="kicker muted">Små og mellomstore bedrifter</p>
+      </header>
+
+      <div class="why-grid">
+        <h2 class="h-xl why-title" data-reveal>Et dedikert team som <em>brenner</em> for å forenkle din bedrifts økonomi.</h2>
+
+        <div class="why-stats" data-reveal style="--d:.1s">
+          <div class="stat"><span class="stat-n"><span data-count="1000">1 000</span>+</span><span class="stat-l">kunder i ulike bransjer</span></div>
+          <div class="stat"><span class="stat-n" data-count="40">40</span><span class="stat-l">medarbeidere i et tverrfaglig team</span></div>
+          <div class="stat"><span class="stat-n" data-count="2">2</span><span class="stat-l">kontorer – Trondheim og Bodø</span></div>
+        </div>
+
+        <div class="why-text cols" data-reveal style="--d:.15s">
+          <p class="dropcap">Med over 1 000 kunder er vårt erfarne, tverrfaglige fagmiljø godt kjent med vanlige utfordringer små og mellomstore bedrifter støter på. Det betyr at du får folk på laget som vet hvordan ting skal gjøres riktig, også for kompliserte oppgaver.</p>
+          <p>Du får regnskapstjenester spesielt tilpasset akkurat din drift – så slipper du å gjette deg frem til hva som gjelder deg og ikke. Vi har forskjellige priser på ulike tjenester, slik at det er lettere å skreddersy til akkurat din bedrift.</p>
+          <p>Du får hjelp fra folk som kan alt fra daglig bokføring til komplekse skatte- og avgiftsspørsmål. Da får du friheten til å fokusere på det som virkelig betyr noe: å drifte og utvikle virksomheten din.</p>
+        </div>
+
+        <figure class="why-quote" data-reveal style="--d:.1s">
+          <div class="media"><img src={img('arctic-meeting', 900)} alt="Arctic Aviation i møte med EVER" loading="lazy" /></div>
+          <blockquote>
+            <p>«EVER ble anbefalt av kunder som stolte hundre prosent på dem.»</p>
+            <footer>Audun Bækø, daglig leder i Arctic Aviation</footer>
+          </blockquote>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DETTE HJELPER VI DEG MED ============ -->
+  <section class="section help bg-paper-2" data-cursor-area>
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span class="num">02</span> Dette hjelper vi deg med</p>
+        <a href="/tjenester" class="arrow-link"><span class="link-u">Alle tjenester</span> <span class="arr">→</span></a>
+      </header>
+
+      <ol class="help-list">
+        {help.map((h, i) => (
+          <li data-reveal style={`--d:${i * 0.06}s`}>
+            <a href={h.href} class="help-row" data-preview={h.img}>
+              <span class="help-n">{h.n}</span>
+              <span class="help-t">{h.t}</span>
+              <span class="help-d">{h.d}</span>
+              <span class="help-arr" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="cursor-img media" aria-hidden="true">
+      {help.map((h) => <img src={img(h.img, 900)} alt="" data-key={h.img} loading="lazy" />)}
+    </div>
+  </section>
+
+  <!-- ============ SANNTID / SYSTEM ============ -->
+  <section class="section realtime bg-ink on-dark">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span class="num">03</span> Økonomi i sanntid</p>
+        <img class="po-badge" src="/img/partner-premium.png" alt="PowerOffice Premium Partner" loading="lazy" />
+      </header>
+      <div class="rt-grid">
+        <div class="rt-copy" data-reveal>
+          <h2 class="h-l">Full oversikt, <em>når som helst</em>.</h2>
+          <p>Vi kombinerer personlig oppfølging og bred økonomisk kompetanse med effektive regnskapssystemer som PowerOffice GO og Tripletex.</p>
+          <p class="muted-dark">Du får trygghet for at regnskapet alltid er i gode hender og overholder alle lover og regler – og verdifull innsikt til å ta informerte beslutninger.</p>
+          <ul class="rt-list">
+            <li><span class="bar-grow" style="--d:.1s"></span>Oppdaterte tall i sanntid</li>
+            <li><span class="bar-grow" style="--d:.25s"></span>Mindre manuelt arbeid</li>
+            <li><span class="bar-grow" style="--d:.4s"></span>Bedre grunnlag for å styre virksomheten</li>
+          </ul>
+        </div>
+        <div class="rt-media" data-reveal style="--d:.1s">
+          <div class="media rt-video">
+            <video src="/media/dashboard-loop.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Dashbord i PowerOffice GO med kundefordringer og leverandørgjeld"></video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KUNDEHISTORIER ============ -->
+  <section class="section stories">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span class="num">04</span> Kundehistorier</p>
+        <a href="/kundehistorier" class="arrow-link"><span class="link-u">Les flere kundehistorier</span> <span class="arr">→</span></a>
+      </header>
+      <h2 class="h-xl st-title" data-reveal>Se hva kundene våre <em>har oppnådd</em>.</h2>
+
+      <div class="st-grid">
+        <a href={`/kundehistorier#${featured.id}`} class="st-feature" data-reveal>
+          <div class="media st-feature-media"><img src={img(featured.img)} srcset={srcset(featured.img)} sizes="(max-width: 900px) 100vw, 60vw" alt={featured.company} loading="lazy" /></div>
+          <div class="st-meta"><span>{featured.category}</span><span>{featured.date}</span></div>
+          <h3 class="h-l"><span class="link-u">{featured.title}</span></h3>
+          <p class="st-lead">{featured.lead}</p>
+        </a>
+        <ul class="st-side">
+          {side.map((s, i) => (
+            <li data-reveal style={`--d:${0.1 + i * 0.08}s`}>
+              <a href={`/kundehistorier#${s.id}`} class="st-item">
+                <div class="media"><img src={img(s.img, 900)} alt={s.company} loading="lazy" /></div>
+                <div>
+                  <div class="st-meta"><span>{s.category}</span><span>{s.year}</span></div>
+                  <h3 class="h-s"><span class="link-u">{s.title}</span></h3>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKREDDERSYDD ============ -->
+  <section class="section tailored bg-paper-2">
+    <div class="wrap tl-grid">
+      <div class="tl-sticky">
+        <p class="kicker"><span class="num">05</span> Skreddersydd</p>
+        <h2 class="h-l" data-reveal>Ingen bedrifter er like. <em>Derfor er heller ikke tjenestene det.</em></h2>
+      </div>
+      <div class="tl-items">
+        <article data-reveal>
+          <h3 class="h-s">Størrelse, bransje og behov</h3>
+          <p>Vi tilpasser regnskapstjenestene og rådgivningen til virksomhetens størrelse, bransje og behov. Med erfaring fra bedrifter i Trondheim og Bodø får du målrettet hjelp fra rådgivere som forstår både bedriftsøkonomi og lokale markeder.</p>
+        </article>
+        <article data-reveal>
+          <h3 class="h-s">Omstrukturere, utvide eller effektivisere</h3>
+          <p>Våre rådgivere hjelper deg å vurdere mulighetene og ta beslutninger som styrker bedriftens økonomi.</p>
+        </article>
+        <article data-reveal>
+          <h3 class="h-s">Digitalisering og moderne systemer</h3>
+          <p>Omfattende erfaring med Tripletex og PowerOffice GO. Effektive arbeidsprosesser og økonomisk oversikt i sanntid gir enklere tilgang til oppdaterte tall og mindre manuelt arbeid.</p>
+        </article>
+        <figure class="media tl-media" data-reveal="clip"><img src={img('advisors-glass')} srcset={srcset('advisors-glass')} sizes="(max-width: 900px) 100vw, 55vw" alt="Rådgivere fra EVER" loading="lazy" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KOM I GANG (isotype in background) ============ -->
+  <section class="section start bg-navy on-dark" id="kom-i-gang">
+    <div class="iso-bg start-iso" data-observe aria-hidden="true"><Isotype animate /></div>
+    <div class="wrap start-inner">
+      <header class="sec-head">
+        <p class="kicker"><span class="num">06</span> Slik kommer du i gang med EVER</p>
+        <p class="kicker">Gratis og uforpliktende</p>
+      </header>
+      <h2 class="h-xl start-title" data-reveal>Tre steg til <em>trygghet for økonomien</em> og mer tid til bedriften.</h2>
+
+      <ol class="steps" data-observe>
+        <li>
+          <span class="bar-grow" style="--d:.0s; width:100%"></span>
+          <span class="step-n">1</span>
+          <h3 class="h-m">Fortell oss hva du trenger hjelp med</h3>
+          <p>Skal du bytte regnskapsfører, starte bedrift eller få hjelp med regnskap, lønn og økonomisk rådgivning? Send oss en kort beskrivelse av behovet ditt.</p>
+        </li>
+        <li>
+          <span class="bar-grow" style="--d:.2s; width:71%"></span>
+          <span class="step-n">2</span>
+          <h3 class="h-m">Vi kontakter deg</h3>
+          <p>Vi følger opp henvendelsen din for å avklare behovene og om det er aktuelt å avtale et møte.</p>
+        </li>
+        <li>
+          <span class="bar-grow" style="--d:.4s; width:100%"></span>
+          <span class="step-n">3</span>
+          <h3 class="h-m">Finn en løsning for bedriften</h3>
+          <p>Skreddersydde regnskaps- og rådgivningstjenester, med mulighet for fastpris eller timebasert regnskapsføring.</p>
+        </li>
+      </ol>
+
+      <div class="offices">
+        {offices.map((o, i) => (
+          <article class="office" data-reveal style={`--d:${i * 0.1}s`}>
+            <p class="kicker">EVER {o.city}</p>
+            <a href={`tel:${o.tel}`} class="office-phone"><span class="link-u">{o.phone}</span></a>
+            <a href={`mailto:${o.email}`} class="arrow-link"><span class="link-u">{o.email}</span> <span class="arr">→</span></a>
+            <p class="office-addr">{o.street}, {o.zip}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NYHETER ============ -->
+  <section class="section news">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker"><span class="num">07</span> Nyheter</p>
+        <p class="kicker muted">Fra fagmiljøet</p>
+      </header>
+      <ul class="news-list">
+        {news.map((n, i) => (
+          <li data-reveal style={`--d:${i * 0.06}s`}>
+            <time>{n.date}</time>
+            <h3 class="h-m">{n.t}</h3>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* HERO */
+  .hero { padding: clamp(20px, 3vw, 40px) 0 0; }
+  .masthead { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+  .hero-h1 { padding-top: clamp(32px, 4.5vw, 64px); font-size: clamp(3rem, 8.2vw, 8.4rem); }
+  .hero h1 em { color: var(--teal); }
+  .hero-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 4vw, 72px); padding-block: clamp(28px, 4vw, 56px) clamp(40px, 5vw, 72px); align-items: end; }
+  .hero-copy { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; border-top: 1px solid var(--rule); padding-top: 24px; }
+  .hero-sub { display: flex; flex-direction: column; gap: 28px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-media { aspect-ratio: 16 / 10; }
+  @media (max-width: 760px) { .br-d { display: none; } }
+  .hero-media img { object-position: 42% center; }
+  .intents { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule-strong); }
+  .intent { position: relative; display: grid; gap: 6px; align-content: start; padding: 26px 28px 30px 0; border-right: 1px solid var(--rule); transition: background .4s var(--ease), padding .4s var(--ease); }
+  .intent + .intent { padding-left: 28px; }
+  .intent:last-child { border-right: 0; }
+  .intent::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 4px; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+  .intent:hover::before, .intent:focus-visible::before { transform: scaleX(1); }
+  .intent-n { font-family: var(--serif); font-style: italic; color: var(--teal); }
+  .intent-q { font-family: var(--serif); font-size: clamp(1.4rem, 2vw, 1.9rem); line-height: 1.15; }
+  .intent-a { color: var(--ink-2); font-size: 15px; max-width: 34ch; }
+  .intent-cta { margin-top: 10px; font-weight: 700; font-size: 14px; color: var(--navy); }
+  .intent-cta .arr { display: inline-block; transition: transform .4s var(--ease); }
+  .intent:hover .intent-cta .arr { transform: translateX(6px); }
+
+  /* PARTNERS */
+  .partners { padding-block: 26px; }
+  .partners-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .partners-row .kicker { margin: 0; color: rgba(255,255,255,.8); }
+  .partners ul { list-style: none; display: flex; gap: clamp(28px, 5vw, 72px); align-items: center; margin: 0; padding: 0; flex-wrap: wrap; }
+  .partners img { height: 36px; width: auto; opacity: .9; transition: opacity .3s, transform .4s var(--ease); }
+  .partners img:hover { opacity: 1; transform: translateY(-2px); }
+
+  /* WHY */
+  .why-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(28px, 3vw, 48px); }
+  .why-title { grid-column: 1 / 9; }
+  .why-title em, .st-title em, .tl-sticky em { color: var(--teal); }
+  .why-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .stat { padding: 28px 24px 28px 0; display: grid; gap: 4px; }
+  .stat + .stat { border-left: 1px solid var(--rule); padding-left: 24px; }
+  .stat-n { font-family: var(--serif); font-size: clamp(3rem, 6vw, 5.6rem); line-height: 1; letter-spacing: -.03em; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .stat-l { font-size: 14px; color: var(--ink-2); }
+  .why-text { grid-column: 1 / 8; }
+  .cols { column-count: 2; column-gap: 36px; font-size: 16px; }
+  .cols p { break-inside: avoid; }
+  .dropcap::first-letter { font-family: var(--serif); float: left; font-size: 4.6em; line-height: .82; padding: 6px 10px 0 0; color: var(--teal); }
+  .why-quote { grid-column: 9 / -1; margin: 0; }
+  .why-quote .media { aspect-ratio: 3/2; }
+  .why-quote blockquote { margin: 22px 0 0; padding-left: 20px; border-left: 3px solid var(--teal); }
+  .why-quote blockquote p { font-family: var(--serif); font-size: 1.5rem; line-height: 1.25; margin-bottom: 10px; }
+  .why-quote footer { font-size: 13px; color: var(--ink-2); }
+
+  /* HELP list w/ cursor-follow image */
+  .help { overflow: hidden; }
+  .help-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+  .help-row { display: grid; grid-template-columns: 80px 1.1fr 1fr 48px; gap: 24px; align-items: center; padding: clamp(22px, 3vw, 36px) 0; border-bottom: 1px solid var(--rule-strong); transition: padding .5s var(--ease), color .3s; }
+  .help-n { font-family: var(--serif); font-style: italic; color: var(--teal); font-size: 18px; }
+  .help-t { font-family: var(--serif); font-size: clamp(1.7rem, 3.4vw, 3.2rem); line-height: 1.05; letter-spacing: -.02em; transition: transform .5s var(--ease); }
+  .help-d { font-size: 15px; color: var(--ink-2); max-width: 44ch; }
+  .help-arr { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--ink); transition: background .35s, color .35s, transform .5s var(--ease); }
+  .help-row:hover .help-t, .help-row:focus-visible .help-t { transform: translateX(14px); }
+  .help-row:hover .help-arr, .help-row:focus-visible .help-arr { background: var(--teal); box-shadow: none; transform: rotate(-45deg); }
+  .cursor-img { position: fixed; left: 0; top: 0; width: 300px; aspect-ratio: 4/3; pointer-events: none; z-index: 5; opacity: 0; transform: translate3d(-50%, -50%, 0) scale(.85); transition: opacity .35s var(--ease), transform .35s var(--ease); }
+  .cursor-img.on { opacity: 1; }
+  .cursor-img img { position: absolute; inset: 0; opacity: 0; }
+  .cursor-img img.on { opacity: 1; }
+
+  /* REALTIME */
+  .po-badge { height: 34px; width: auto; }
+  .rt-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 5vw, 88px); align-items: center; }
+  .rt-copy h2 { margin-bottom: 28px; }
+  .rt-copy h2 em { color: var(--turkis-lys); }
+  .muted-dark { color: rgba(255,255,255,.75); }
+  .rt-list { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 18px; }
+  .rt-list li { display: grid; grid-template-columns: 56px 1fr; align-items: center; gap: 16px; font-weight: 600; }
+  .rt-list .bar-grow { width: 56px; height: 12px; }
+  .rt-list li:nth-child(2) .bar-grow { width: 40px; }
+  .rt-video { aspect-ratio: 16 / 10; background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+  .rt-video video { object-fit: contain; }
+
+  /* STORIES */
+  .st-title { max-width: 16ch; margin-bottom: clamp(36px, 5vw, 64px); }
+  .st-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(28px, 4vw, 64px); }
+  .st-feature-media { aspect-ratio: 16 / 10; margin-bottom: 20px; }
+  .st-meta { display: flex; gap: 14px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+  .st-meta span + span { color: var(--ink-2); }
+  .st-feature h3 { margin-bottom: 12px; }
+  .st-lead { color: var(--ink-2); max-width: 56ch; }
+  .st-side { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; border-top: 1px solid var(--rule-strong); }
+  .st-item { display: grid; grid-template-columns: 132px 1fr; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+  .st-item .media { aspect-ratio: 1; }
+
+  /* TAILORED */
+  .tl-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 6vw, 112px); }
+  .tl-sticky { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; display: grid; gap: 24px; }
+  .tl-items { display: grid; gap: 0; }
+  .tl-items article { padding: 28px 0; border-top: 1px solid var(--rule-strong); display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; }
+  .tl-items article p { margin: 0; color: var(--ink-2); }
+  .tl-media { margin: 28px 0 0; aspect-ratio: 16/9; }
+
+  /* START — isotype as brand backdrop */
+  .start { overflow: hidden; }
+  .start-inner { position: relative; }
+  .start-title { max-width: 18ch; margin-bottom: clamp(40px, 6vw, 80px); }
+  .start-title em { color: var(--turkis-lys); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 3vw, 48px); }
+  .steps li { display: grid; gap: 14px; align-content: start; }
+  .steps .bar-grow { height: 14px; margin-bottom: 14px; }
+  .step-n { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--turkis-lys); }
+  .steps p { color: rgba(255,255,255,.8); margin: 0; font-size: 16px; }
+  .offices { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: clamp(56px, 7vw, 96px); border-top: 1px solid rgba(255,255,255,.7); }
+  .office { padding: 28px 28px 8px 0; display: grid; gap: 10px; justify-items: start; }
+  .office + .office { border-left: 1px solid rgba(255,255,255,.25); padding-left: 28px; }
+  .office .kicker { margin: 0; }
+  .office-phone { font-family: var(--serif); font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -.02em; }
+  .office-addr { color: rgba(255,255,255,.7); font-size: 14px; margin: 4px 0 0; }
+
+  /* NEWS */
+  .news-list { list-style: none; margin: 0; padding: 0; }
+  .news-list li { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .news-list time { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+
+  @media (max-width: 980px) {
+    .hero-grid, .rt-grid, .st-grid, .tl-grid { grid-template-columns: 1fr; }
+    .hero-media { aspect-ratio: 4/3; }
+    .intents { grid-template-columns: 1fr; }
+    .intent, .intent + .intent { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--rule); }
+    .why-title, .why-text, .why-quote { grid-column: 1 / -1; }
+    .help-row { grid-template-columns: 44px 1fr 40px; }
+    .help-d { grid-column: 2; grid-row: 2; }
+    .help-arr { width: 40px; height: 40px; grid-row: 1 / span 2; grid-column: 3; }
+    .tl-sticky { position: static; }
+    .steps { grid-template-columns: 1fr; }
+    .offices { grid-template-columns: 1fr; }
+    .office + .office { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255,255,255,.25); }
+  }
+  @media (max-width: 640px) {
+    .masthead .mh-mid, .masthead span:last-child { display: none; }
+    .why-stats { grid-template-columns: 1fr; }
+    .stat + .stat { border-left: 0; border-top: 1px solid var(--rule); padding-left: 0; }
+    .cols { column-count: 1; }
+    .tl-items article { grid-template-columns: 1fr; gap: 10px; }
+    .news-list li { grid-template-columns: 1fr; gap: 6px; }
+    .st-item { grid-template-columns: 96px 1fr; }
+  }
+</style>
+
+<script>
+  // Cursor-follow preview image for the services list (desktop pointer only)
+  const area = document.querySelector<HTMLElement>('[data-cursor-area]');
+  const box = document.querySelector<HTMLElement>('.cursor-img');
+  if (area && box && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
+    const loop = () => {
+      cx += (x - cx) * 0.16; cy += (y - cy) * 0.16;
+      box.style.transform = `translate3d(${cx + 40}px, ${cy - 120}px, 0) scale(${box.classList.contains('on') ? 1 : 0.85})`;
+      raf = requestAnimationFrame(loop);
+    };
+    area.querySelectorAll<HTMLElement>('[data-preview]').forEach((row) => {
+      row.addEventListener('mouseenter', () => {
+        box.classList.add('on');
+        box.querySelectorAll<HTMLImageElement>('img').forEach((im) => im.classList.toggle('on', im.dataset.key === row.dataset.preview));
+      });
+      row.addEventListener('mouseleave', () => box.classList.remove('on'));
+    });
+    area.addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; if (!raf) { cx = x; cy = y; loop(); } });
+  }
+</script>

@@ -1,0 +1,201 @@
+---
+import Logo from './Logo.astro';
+import { nav, services, srcset } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string | null) => href && path.startsWith(href);
+---
+<header class="hdr" data-hdr>
+  <div class="hdr-bar wrap">
+    <a href="/" class="hdr-logo" aria-label="EVER — til forsiden"><Logo /></a>
+
+    <nav class="hdr-nav" aria-label="Hovedmeny">
+      <ul>
+        {nav.map((item) => (
+          <li class={item.mega ? 'has-mega' : ''}>
+            {item.href ? (
+              <a href={item.href} class="nav-link" aria-current={isActive(item.href) ? 'page' : undefined}>
+                <span>{item.label}</span>
+              </a>
+            ) : (
+              <a class="nav-link is-empty"><span>{item.label}</span></a>
+            )}
+            {item.mega && (
+              <button class="mega-toggle" aria-expanded="false" aria-controls="mega" aria-label="Vis tjenester">
+                <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hdr-actions">
+      <a class="hdr-call" href="tel:+4775506970">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>
+        <span class="link-u">Ring oss</span>
+      </a>
+      <a class="btn hdr-cta"><span>Kontakt oss</span></a>
+      <button class="burger" aria-label="Åpne meny" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </div>
+  </div>
+
+  <!-- Mega menu: Våre tjenester -->
+  <div class="mega" id="mega" data-mega hidden>
+    <div class="mega-inner wrap">
+      <div class="mega-intro">
+        <p class="kicker"><span class="num">Meny</span> Våre tjenester</p>
+        <p class="mega-title">Alt du trenger for en trygg og oversiktlig økonomi.</p>
+        <a href="/tjenester" class="arrow-link"><span class="link-u">Se alle tjenester</span> <span class="arr">→</span></a>
+      </div>
+      <ul class="mega-list">
+        {services.map((s, i) => (
+          <li>
+            <a href={`/tjenester#${s.id}`} data-img={i}>
+              <span class="mega-num">{s.num}</span>
+              <span class="mega-name">{s.title}</span>
+              <span class="mega-short">{s.short}</span>
+              <span class="mega-arr" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mega-media media">
+        {services.map((s, i) => (
+          <img src={`/img/${s.img}-900.webp`} alt="" class={i === 0 ? 'on' : ''} loading="lazy" />
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile" id="mobile-menu" data-mobile hidden>
+    <nav class="wrap" aria-label="Mobilmeny">
+      <ul class="m-list">
+        {nav.map((item, i) => (
+          <li style={`--i:${i}`}>
+            {item.href ? <a href={item.href}>{item.label}</a> : <a class="is-empty">{item.label}</a>}
+            {item.mega && (
+              <ul class="m-sub">
+                {services.map((s) => <li><a href={`/tjenester#${s.id}`}>{s.title}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="m-foot">
+        <a class="btn" href="tel:+4775506970">Ring oss <span class="arr">→</span></a>
+        <p>Trondheim 73 80 76 80 · Bodø 75 50 69 70</p>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: var(--paper); transition: transform .5s var(--ease), box-shadow .3s; }
+  .hdr.is-scrolled { box-shadow: 0 1px 0 var(--rule); }
+  .hdr.is-hidden:not(.mega-open):not(.menu-open) { transform: translateY(-100%); }
+  .hdr-bar { height: var(--header-h); display: flex; align-items: center; gap: 32px; }
+  .hdr-logo { height: 30px; color: var(--ink); flex: none; --logo-bars: var(--teal); }
+  .hdr-nav { margin-left: auto; }
+  .hdr-nav ul { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
+  .hdr-nav li { display: flex; align-items: center; }
+  .nav-link { position: relative; padding: 10px 12px; font-size: 15px; font-weight: 600; }
+  .nav-link span { position: relative; }
+  .nav-link span::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease); }
+  .nav-link[href]:hover span::after, .has-mega.open .nav-link span::after { transform: scaleX(1); transform-origin: left; }
+  .nav-link[aria-current='page'] span::after { transform: scaleX(1); background: var(--teal); height: 3px; bottom: -7px; }
+  .nav-link.is-empty { color: var(--ink); opacity: .78; }
+  .mega-toggle { width: 26px; height: 26px; margin-left: -8px; display: grid; place-items: center; border-radius: 50%; transition: transform .35s var(--ease), background .2s; }
+  .mega-toggle:hover { background: var(--grey); }
+  .has-mega.open .mega-toggle { transform: rotate(180deg); }
+  .hdr-actions { display: flex; align-items: center; gap: 18px; }
+  .hdr-call { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--navy); }
+  .hdr-cta { padding: 12px 20px; }
+  .burger { display: none; width: 44px; height: 44px; position: relative; }
+  .burger span { position: absolute; left: 10px; right: 10px; height: 2px; background: var(--ink); transition: transform .4s var(--ease); }
+  .burger span:first-child { top: 17px; } .burger span:last-child { top: 25px; right: 16px; }
+  .menu-open .burger span:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu-open .burger span:last-child { transform: translateY(-4px) rotate(-45deg); right: 10px; }
+
+  /* Mega */
+  .mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-top: 1px solid var(--rule); box-shadow: 0 30px 60px -30px rgba(34,34,34,.25); }
+  .mega:not([hidden]) { animation: megaIn .45s var(--ease) both; }
+  @keyframes megaIn { from { opacity: 0; transform: translateY(-8px); } }
+  .mega-inner { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 48px; padding-block: 44px 52px; }
+  .mega-title { font-family: var(--serif); font-size: 28px; line-height: 1.15; margin: 18px 0 26px; max-width: 14ch; }
+  .mega-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .mega-list a { display: grid; grid-template-columns: 44px 1fr auto; grid-template-rows: auto auto; column-gap: 8px; padding: 16px 4px; border-bottom: 1px solid var(--rule); transition: padding .4s var(--ease), background .3s; }
+  .mega-num { grid-row: span 2; font-family: var(--serif); font-style: italic; color: var(--teal); font-size: 15px; padding-top: 4px; }
+  .mega-name { font-family: var(--serif); font-size: 22px; line-height: 1.2; }
+  .mega-short { grid-column: 2; font-size: 14px; color: var(--ink-2); }
+  .mega-arr { grid-row: 1 / span 2; grid-column: 3; align-self: center; opacity: 0; transform: translateX(-10px); transition: .4s var(--ease); }
+  .mega-list a:hover, .mega-list a:focus-visible { padding-left: 14px; background: var(--paper-2); }
+  .mega-list a:hover .mega-arr, .mega-list a:focus-visible .mega-arr { opacity: 1; transform: none; color: var(--teal); }
+  .mega-media { position: relative; aspect-ratio: 4/5; max-height: 360px; width: 100%; }
+  .mega-media img { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .6s var(--ease), transform 1s var(--ease); }
+  .mega-media img.on { opacity: 1; transform: none; }
+
+  /* Mobile */
+  .mobile { position: fixed; inset: var(--header-h) 0 0; background: var(--navy); color: var(--white); overflow-y: auto; }
+  .m-list { list-style: none; padding: 28px 0 0; margin: 0; }
+  .m-list > li { border-bottom: 1px solid rgba(255,255,255,.18); opacity: 0; transform: translateY(16px); animation: mIn .6s var(--ease) forwards; animation-delay: calc(var(--i) * 60ms + 80ms); }
+  @keyframes mIn { to { opacity: 1; transform: none; } }
+  .m-list > li > a { display: block; font-family: var(--serif); font-size: 34px; padding: 14px 0; }
+  .m-list a.is-empty { opacity: .6; }
+  .m-sub { list-style: none; padding: 0 0 16px; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+  .m-sub a { font-size: 15px; color: rgba(255,255,255,.85); }
+  .m-foot { padding: 32px 0 48px; display: grid; gap: 16px; justify-items: start; }
+  .m-foot p { font-size: 14px; color: rgba(255,255,255,.75); margin: 0; }
+
+  @media (max-width: 1120px) {
+    .hdr-nav, .hdr-call { display: none; }
+    .burger { display: block; }
+    .hdr-actions { margin-left: auto; }
+  }
+  @media (max-width: 520px) { .hdr-cta { display: none; } }
+</style>
+
+<script>
+  const hdr = document.querySelector<HTMLElement>('[data-hdr]')!;
+  const mega = document.querySelector<HTMLElement>('[data-mega]')!;
+  const li = hdr.querySelector<HTMLElement>('.has-mega')!;
+  const toggle = hdr.querySelector<HTMLButtonElement>('.mega-toggle')!;
+  const mobile = document.querySelector<HTMLElement>('[data-mobile]')!;
+  const burger = hdr.querySelector<HTMLButtonElement>('.burger')!;
+
+  // Hide on scroll down, reveal on scroll up
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    hdr.classList.toggle('is-scrolled', y > 8);
+    hdr.classList.toggle('is-hidden', y > 240 && y > last);
+    last = y;
+  }, { passive: true });
+
+  // Mega menu (hover with intent delay + click/keyboard)
+  let t: number | undefined;
+  const open = () => { clearTimeout(t); mega.hidden = false; li.classList.add('open'); hdr.classList.add('mega-open'); toggle.setAttribute('aria-expanded', 'true'); };
+  const close = () => { mega.hidden = true; li.classList.remove('open'); hdr.classList.remove('mega-open'); toggle.setAttribute('aria-expanded', 'false'); };
+  const later = () => { clearTimeout(t); t = window.setTimeout(close, 180); };
+  if (matchMedia('(hover: hover)').matches) {
+    [li, mega].forEach((el) => { el.addEventListener('mouseenter', open); el.addEventListener('mouseleave', later); });
+  }
+  toggle.addEventListener('click', () => (mega.hidden ? open() : close()));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); setMenu(false); } });
+  mega.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+
+  // Swap image in mega menu
+  const imgs = mega.querySelectorAll('.mega-media img');
+  mega.querySelectorAll<HTMLElement>('[data-img]').forEach((a) => {
+    const on = () => imgs.forEach((im, i) => im.classList.toggle('on', i === Number(a.dataset.img)));
+    a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+  });
+
+  // Mobile
+  const setMenu = (v: boolean) => {
+    mobile.hidden = !v; hdr.classList.toggle('menu-open', v);
+    burger.setAttribute('aria-expanded', String(v)); document.body.style.overflow = v ? 'hidden' : '';
+  };
+  burger.addEventListener('click', () => setMenu(mobile.hidden));
+  mobile.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+</script>

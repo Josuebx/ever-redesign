@@ -1,0 +1,327 @@
+---
+import Base from '../layouts/Base.astro';
+import Isotype from '../components/Isotype.astro';
+import { services, img, srcset } from '../data/site';
+
+const regnskap = [
+  { t: 'Oppdatert regnskap', d: 'EVER har lang og bred erfaring med digitale regnskapssystem. Vi digitaliserer ditt regnskap for å effektivisere din hverdag. Regnskapet vil alltid være ajour, og du kan jobbe med bedriftens økonomistyring fra hytta.' },
+  { t: 'Digitalisering av ditt regnskap', d: 'Digitalisering kan være en brå overgang for mange. EVER har lang erfaring som prosjektleder for digitalisering av regnskap og følger deg tett på veien til et fullverdig digitalt regnskap.' },
+  { t: 'Rapportering', d: 'Gode rapporter er et nødvendig verktøy for å håndtere bedriftens økonomi. Rapportene fra EVER er kvalitetssikret slik at de kan sendes direkte til din finansinstitusjon for finansiering.' },
+  { t: 'Lønn', d: 'Vi kjører lønn for selskaper med én ansatt og for større virksomheter, og bistår med integrasjoner mot timeregistreringsprogrammet ditt. La våre eksperter kjøre lønn for deg – til rett tid. Alltid.' },
+  { t: 'Forretningsførsel', d: 'Vi håndterer hele eller deler av den daglige forvaltningen av eiendomsselskap, borettslag og sameier – i dag et stort antall borettslag og sameier opp til 170 boenheter.' },
+  { t: 'Skattemelding og årsregnskap', d: 'Skreddersydde pakker for alle som er pliktige til å levere skattemelding og årsregnskap – konsernregnskap, vanlige årsregnskap og skattemelding for enkeltpersonforetak. Har du et selskap med lite aktivitet? Før regnskapet selv, så utfører EVER årsregnskapet.' },
+  { t: 'Inkasso og innkrevingsløsninger', d: 'Sliter du med å få inn betalinger fra kundene dine? Våre saksbehandlere har lang erfaring med rådgivning innen innkreving, og vi tilbyr moderne inkassoløsninger gjennom vår leverandøravtale.' },
+];
+
+const radgivning = [
+  'Bedriftsøkonomisk rådgivning', 'Budsjettering og rapportering', 'Finansiering for bedrifter', 'Formaliteter',
+  'Forretningsførsel borettslag, sameier og eiendomsselskaper', 'Holdingstruktur, selskapsetablering og kapitalendring',
+  'HR- og lønnsrådgivning', 'Juridisk bistand for bedrifter', 'Oppkjøpsanalyse', 'Skatte- og avgiftsrådgivning',
+];
+
+const software = [
+  { n: 'PowerOffice GO', s: 'Premium partner' },
+  { n: 'DNB Regnskap', s: 'Sertifisert' },
+  { n: 'Tripletex', s: 'Sertifisert' },
+];
+const integrations = ['Kassesystemer', 'Timeregistrering', 'Nettbutikker', 'NETS / Teller / Vipps', 'Faktureringssystem', 'Prosjektstyringssystem', 'Banker'];
+
+const bransjer = ['Bygg og anlegg', 'Borettslag og sameie', 'Detaljhandel (butikk)', 'Eiendom', 'Elektriker', 'Kjøkken', 'Konsulent', 'Lag og foreninger', 'Lege, tannlege og psykolog', 'Nettbutikk', 'Reiseliv', 'Renhold', 'Restaurant og kafé', 'Rørlegger', 'Skjønnhet og velvære'];
+---
+<Base title="Våre tjenester – regnskap, lønn og rådgivning | EVER" description="Regnskap og lønn, AI-assistent, rådgivning, systemløsninger og bransjekompetanse. Alt du trenger for en trygg økonomi – fra EVER i Trondheim og Bodø.">
+
+  <!-- HERO / index -->
+  <section class="t-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Brødsmuler"><a href="/" class="link-u">EVER</a><span>/</span><span aria-current="page">Våre tjenester</span></nav>
+      <div class="t-hero-grid">
+        <div>
+          <h1 class="display" data-reveal>Våre <em>tjenester</em></h1>
+          <p class="lead" data-reveal style="--d:.1s">Fra daglig bokføring til komplekse skatte- og avgiftsspørsmål. Vi finner sammen skreddersydde løsninger tilpasset deg og din bedrift.</p>
+        </div>
+        <ol class="toc" data-reveal style="--d:.15s">
+          {services.map((s) => (
+            <li><a href={`#${s.id}`}><span class="toc-n">{s.num}</span><span class="toc-t">{s.title}</span><span class="toc-d">{s.short}</span><span class="toc-arr" aria-hidden="true">↓</span></a></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky sub-navigation with scrollspy -->
+  <div class="subnav" data-subnav>
+    <div class="wrap subnav-inner">
+      <span class="subnav-label">Tjenester</span>
+      <ul>
+        {services.map((s) => <li><a href={`#${s.id}`} data-spy={s.id}>{s.title}</a></li>)}
+      </ul>
+      <span class="subnav-progress" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <!-- 01 REGNSKAP OG LØNN -->
+  <section class="svc" id="regnskap" data-section>
+    <div class="wrap">
+      <header class="sec-head"><p class="kicker"><span class="num">01</span> Regnskap og lønn</p><p class="kicker muted">Din komplette samarbeidspartner</p></header>
+      <div class="svc-grid">
+        <div class="svc-intro">
+          <h2 class="h-xl" data-reveal>Regnskap og lønn, <em>alltid ajour</em>.</h2>
+          <p class="lead" data-reveal>Som kunde hos EVER får du dekket alle behov, og vi hjelper deg med alle dine spørsmål.</p>
+          <figure class="media svc-fig" data-reveal="clip"><img src={img('leaders-sofa')} srcset={srcset('leaders-sofa')} sizes="(max-width:980px) 100vw, 40vw" alt="Rådgivere fra EVER" loading="lazy" /></figure>
+        </div>
+        <div class="acc" data-acc>
+          {regnskap.map((r, i) => (
+            <details open={i === 0} data-reveal style={`--d:${i * 0.04}s`}>
+              <summary><span class="acc-n">{String(i + 1).padStart(2, '0')}</span><span class="acc-t">{r.t}</span><span class="acc-ic" aria-hidden="true"></span></summary>
+              <div class="acc-body"><p>{r.d}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 AI-ASSISTENT -->
+  <section class="svc bg-ink on-dark ai" id="ai-assistent" data-section>
+    <div class="wrap">
+      <header class="sec-head"><p class="kicker"><span class="num">02</span> AI-assistent</p><p class="kicker">Effektivisering</p></header>
+      <div class="ai-grid">
+        <div>
+          <h2 class="h-xl" data-reveal>Mindre tid på det som gjentar seg. <em>Mer tid til deg.</em></h2>
+          <p class="ai-text" data-reveal>EVER har utviklet en egen AI-assistent. Primæroppgaven er å effektivisere ulike typer transaksjoner i regnskapet. Har du transaksjoner som gjentar seg, vil assistenten i de fleste tilfeller klare å effektivisere behandlingen av dem – og våre rådgivere bruker mer tid på deg som kunde.</p>
+        </div>
+        <!-- Flow built from the three isotype bars -->
+        <ol class="ai-flow" data-observe aria-label="Slik jobber AI-assistenten">
+          <li><span class="bar-grow" style="--d:0s"></span><span class="ai-k">Inn</span><span class="ai-v">Gjentakende transaksjoner</span></li>
+          <li><span class="bar-grow" style="--d:.2s; width:71%"></span><span class="ai-k">EVER</span><span class="ai-v">AI-assistenten behandler</span></li>
+          <li><span class="bar-grow" style="--d:.4s"></span><span class="ai-k">Ut</span><span class="ai-v">Mer tid til rådgivning</span></li>
+        </ol>
+      </div>
+      <figure class="media ai-fig" data-reveal="clip"><img src={img('mug')} srcset={srcset('mug')} sizes="100vw" alt="Kaffekopp med EVER-logo på møtebord" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <!-- 03 RÅDGIVNING -->
+  <section class="svc" id="radgivning" data-section>
+    <div class="wrap">
+      <header class="sec-head"><p class="kicker"><span class="num">03</span> Rådgivning</p><p class="kicker muted">Vi jobber ikke bare med tall</p></header>
+      <div class="rad-grid">
+        <div class="rad-left">
+          <h2 class="h-xl" data-reveal>En engasjert <em>sparringspartner</em> når du trenger det.</h2>
+          <p data-reveal>Vi leverer rådgivning for å sikre trygg og lønnsom drift. Våre 40 medarbeidere utgjør et tverrfaglig team av autoriserte regnskapsførere, regnskapsrådgivere, lønnsmedarbeidere og bedriftsrådgivere.</p>
+          <figure class="media rad-fig" data-reveal="clip"><img src={img('advisors-sofa')} srcset={srcset('advisors-sofa')} sizes="(max-width:980px) 100vw, 40vw" alt="To rådgivere fra EVER" loading="lazy" /></figure>
+        </div>
+        <div>
+          <p class="kicker rad-k">Velg hva du trenger rådgivning om</p>
+          <ul class="topics">
+            {radgivning.map((t, i) => (
+              <li data-reveal style={`--d:${i * 0.03}s`}><span class="topic-n">{String(i + 1).padStart(2, '0')}</span>{t}</li>
+            ))}
+          </ul>
+          <blockquote class="rad-quote" data-reveal>
+            <p>«Det dukker stadig opp problemstillinger hvor det er gull verdt å få et nytt og faglig forankret blikk på situasjonen.»</p>
+            <footer>Jøran Nohr, Enter Service — <a href="/kundehistorier#enter-service" class="link-u">les historien</a></footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 SYSTEMLØSNINGER -->
+  <section class="svc bg-paper-2" id="systemlosninger" data-section>
+    <div class="wrap">
+      <header class="sec-head"><p class="kicker"><span class="num">04</span> Systemløsninger</p><p class="kicker muted">De beste løsningene for din bedrift</p></header>
+      <div class="sys-top">
+        <h2 class="h-xl" data-reveal>Over <em>1 000 prosjekter</em> som prosjektleder for digitalisering.</h2>
+        <p class="lead" data-reveal>Vi planlegger sammen for å finne de beste løsningene for deg og din økonomistyring – fra planlegging og utførelse til opplæring.</p>
+      </div>
+      <div class="sys-grid">
+        <article class="sys-card" data-reveal>
+          <p class="kicker">Programvare regnskap</p>
+          <ul class="sw">
+            {software.map((s) => <li><span class="sw-n">{s.n}</span><span class="sw-s">{s.s}</span></li>)}
+          </ul>
+        </article>
+        <article class="sys-card" data-reveal style="--d:.08s">
+          <p class="kicker">Integrasjoner</p>
+          <ul class="tags">{integrations.map((t) => <li>{t}</li>)}</ul>
+        </article>
+        <article class="sys-card" data-reveal style="--d:.16s">
+          <p class="kicker">Supportavtaler</p>
+          <p>Vi har vært med helt siden oppstarten av PowerOffice GO og har en svært stor kundeportefølje på systemet. Vi tilbyr supportavtaler både til regnskapskunder og til deg som kjører regnskapet selv.</p>
+        </article>
+        <article class="sys-card" data-reveal style="--d:.24s">
+          <p class="kicker">IT-rådgivning og sikkerhet</p>
+          <p>Rådgivning innen IT og digitalisering gjennom hele prosessen – og om sikkerhet i den digitale verden.</p>
+        </article>
+      </div>
+      <figure class="media sys-fig" data-reveal="clip"><img src={img('enter-office')} srcset={srcset('enter-office')} sizes="100vw" alt="Rådgiver fra EVER med kunde i møterom" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <!-- 05 BRANSJER (isotype backdrop) -->
+  <section class="svc bg-navy on-dark bransjer" id="bransjer" data-section>
+    <div class="iso-bg br-iso" data-observe aria-hidden="true"><Isotype animate /></div>
+    <div class="wrap br-inner">
+      <header class="sec-head"><p class="kicker"><span class="num">05</span> Bransjer</p><p class="kicker">Velg din bransje</p></header>
+      <h2 class="h-xl br-title" data-reveal>Bred erfaring fra <em>de fleste forretningsområder</em>.</h2>
+      <ul class="br-list">
+        {bransjer.map((b, i) => (
+          <li data-reveal style={`--d:${(i % 5) * 0.04}s`}><span class="br-n">{String(i + 1).padStart(2, '0')}</span><span class="br-t">{b}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section t-cta">
+    <div class="wrap t-cta-grid">
+      <h2 class="h-xl" data-reveal>Usikker på hva du trenger? <em>Vi hjelper deg å finne ut av det.</em></h2>
+      <div class="t-cta-actions" data-reveal style="--d:.1s">
+        <a class="btn" href="tel:+4773808780">Trondheim 73 80 76 80 <span class="arr">→</span></a>
+        <a class="btn btn--ghost" href="tel:+4775506970">Bodø 75 50 69 70</a>
+        <a href="/kundehistorier" class="arrow-link"><span class="link-u">Les kundehistorier</span> <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .t-hero { padding: clamp(28px, 4vw, 56px) 0 clamp(56px, 7vw, 100px); }
+  .crumbs { display: flex; gap: 10px; font-size: 13px; font-weight: 600; color: var(--ink-2); padding-bottom: 14px; border-bottom: 2px solid var(--ink); margin-bottom: clamp(32px, 5vw, 64px); }
+  .t-hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 96px); align-items: end; }
+  .t-hero h1 em, .svc h2 em, .t-cta h2 em { color: var(--teal); }
+  .on-dark h2 em { color: var(--turkis-lys); }
+  .t-hero .lead { margin-top: 28px; }
+  .toc { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+  .toc a { display: grid; grid-template-columns: 40px 1fr auto; padding: 16px 0; border-bottom: 1px solid var(--rule); transition: padding .4s var(--ease), background .3s; }
+  .toc-n { grid-row: span 2; font-family: var(--serif); font-style: italic; color: var(--teal); padding-top: 4px; }
+  .toc-t { font-family: var(--serif); font-size: 24px; line-height: 1.2; }
+  .toc-d { font-size: 14px; color: var(--ink-2); grid-column: 2; }
+  .toc-arr { grid-row: 1 / span 2; grid-column: 3; align-self: center; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--ink); transition: .35s var(--ease); }
+  .toc a:hover { padding-left: 12px; background: var(--paper-2); }
+  .toc a:hover .toc-arr { background: var(--teal); box-shadow: none; transform: translateY(3px); }
+
+  /* subnav */
+  .subnav { position: sticky; top: 0; z-index: 40; background: var(--ink); color: #fff; transition: top .5s var(--ease); }
+  :global(.hdr:not(.is-hidden) ~ main) .subnav { top: var(--header-h); }
+  .subnav-inner { display: flex; align-items: center; gap: 24px; height: 56px; position: relative; }
+  .subnav-label { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--turkis-lys); flex: none; }
+  .subnav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+  .subnav a { display: block; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; color: rgba(255,255,255,.78); transition: background .3s, color .3s; }
+  .subnav a:hover { color: #fff; background: rgba(255,255,255,.1); }
+  .subnav a.active { background: var(--teal); color: var(--ink); }
+  .subnav-progress { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--turkis); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+  .svc { padding-block: clamp(80px, 10vw, 150px); position: relative; scroll-margin-top: calc(var(--header-h) + 56px); }
+
+  .svc-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 112px); }
+  .svc-intro { display: grid; gap: 24px; align-content: start; position: sticky; top: calc(var(--header-h) + 90px); align-self: start; }
+  .svc-fig { aspect-ratio: 5/4; margin: 12px 0 0; }
+  .acc { border-top: 1px solid var(--rule-strong); }
+  .acc details { border-bottom: 1px solid var(--rule-strong); }
+  .acc summary { list-style: none; display: grid; grid-template-columns: 48px 1fr 36px; align-items: center; gap: 12px; padding: 24px 0; cursor: pointer; }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc-n { font-family: var(--serif); font-style: italic; color: var(--teal); }
+  .acc-t { font-family: var(--serif); font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.15; transition: transform .45s var(--ease); }
+  .acc summary:hover .acc-t { transform: translateX(8px); }
+  .acc-ic { position: relative; width: 36px; height: 36px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); transition: background .3s, transform .45s var(--ease); }
+  .acc-ic::before, .acc-ic::after { content: ''; position: absolute; left: 11px; right: 11px; top: 17px; height: 1.5px; background: var(--ink); transition: transform .45s var(--ease); }
+  .acc-ic::after { transform: rotate(90deg); }
+  details[open] .acc-ic { background: var(--teal); box-shadow: none; }
+  details[open] .acc-ic::after { transform: rotate(0); }
+  .acc-body { padding: 0 48px 28px 60px; color: var(--ink-2); }
+  details[open] .acc-body { animation: accIn .5s var(--ease); }
+  @keyframes accIn { from { opacity: 0; transform: translateY(-6px); } }
+
+  .ai-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(32px, 6vw, 112px); align-items: end; }
+  .ai-text { color: rgba(255,255,255,.8); max-width: 52ch; margin-top: 28px; font-size: 18px; }
+  .ai-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+  .ai-flow li { display: grid; grid-template-columns: 64px 1fr; row-gap: 8px; }
+  .ai-flow .bar-grow { grid-column: 1 / -1; height: 22px; }
+  .ai-k { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--turkis-lys); }
+  .ai-v { font-family: var(--serif); font-size: 20px; }
+  .ai-fig { margin: clamp(48px, 6vw, 88px) 0 0; aspect-ratio: 21/9; }
+
+  .rad-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 112px); }
+  .rad-left { display: grid; gap: 24px; align-content: start; }
+  .rad-left > p { color: var(--ink-2); max-width: 50ch; }
+  .rad-fig { aspect-ratio: 4/3; margin: 0; }
+  .rad-k { margin: 0 0 16px; }
+  .topics { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+  .topics li { display: grid; grid-template-columns: 48px 1fr; padding: 16px 0; border-bottom: 1px solid var(--rule); font-family: var(--serif); font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.3; transition: padding .4s var(--ease), color .3s; }
+  .topics li:hover { padding-left: 10px; color: var(--navy); }
+  .topic-n { font-style: italic; color: var(--teal); font-size: 15px; padding-top: 4px; }
+  .rad-quote { margin: 40px 0 0; padding: 28px 0 0 24px; border-left: 3px solid var(--teal); }
+  .rad-quote p { font-family: var(--serif); font-size: 1.5rem; line-height: 1.3; }
+  .rad-quote footer { font-size: 14px; color: var(--ink-2); }
+
+  .sys-top { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(32px, 6vw, 112px); align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+  .sys-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule-strong); }
+  .sys-card { padding: 28px 24px 28px 0; }
+  .sys-card + .sys-card { border-left: 1px solid var(--rule); padding-left: 24px; }
+  .sys-card .kicker { margin: 0 0 18px; }
+  .sys-card > p { color: var(--ink-2); font-size: 15px; margin: 0; }
+  .sw { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .sw li { display: grid; }
+  .sw-n { font-family: var(--serif); font-size: 22px; }
+  .sw-s { font-size: 13px; font-weight: 700; color: var(--teal); letter-spacing: .04em; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { padding: 6px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule-strong); font-size: 13px; font-weight: 600; transition: background .3s, box-shadow .3s; }
+  .tags li:hover { background: var(--ice); box-shadow: inset 0 0 0 1px var(--navy); }
+  .sys-fig { margin: clamp(40px, 5vw, 72px) 0 0; aspect-ratio: 21/9; }
+
+  .bransjer { overflow: hidden; }
+  .br-inner { position: relative; }
+  .br-title { max-width: 18ch; margin-bottom: clamp(40px, 5vw, 72px); }
+  .br-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; border-top: 1px solid rgba(255,255,255,.7); }
+  .br-list li { display: grid; grid-template-columns: 44px 1fr; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.22); transition: padding .4s var(--ease); }
+  .br-list li:hover { padding-left: 10px; }
+  .br-list li:hover .br-t { color: var(--turkis-lys); }
+  .br-n { font-family: var(--serif); font-style: italic; color: var(--turkis-lys); font-size: 14px; padding-top: 4px; }
+  .br-t { font-family: var(--serif); font-size: clamp(1.2rem, 1.7vw, 1.55rem); transition: color .3s; }
+
+  .t-cta-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 48px; align-items: end; border-top: 2px solid var(--ink); padding-top: 40px; }
+  .t-cta-actions { display: grid; gap: 14px; justify-items: start; }
+
+  @media (max-width: 980px) {
+    .t-hero-grid, .svc-grid, .ai-grid, .rad-grid, .sys-top, .t-cta-grid { grid-template-columns: 1fr; }
+    .svc-intro { position: static; }
+    .sys-grid { grid-template-columns: 1fr 1fr; }
+    .sys-card:nth-child(3) { border-left: 0; padding-left: 0; }
+    .sys-card:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    .br-list { grid-template-columns: 1fr 1fr; }
+    .subnav-label { display: none; }
+  }
+  @media (max-width: 640px) {
+    .sys-grid { grid-template-columns: 1fr; }
+    .sys-card + .sys-card { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+    .br-list { grid-template-columns: 1fr; }
+    .acc-body { padding: 0 0 24px 60px; }
+    .ai-fig, .sys-fig { aspect-ratio: 4/3; }
+  }
+</style>
+
+<script>
+  // Scrollspy + progress for the sticky sub-navigation
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy]')];
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-section]')];
+  const nav = document.querySelector<HTMLElement>('[data-subnav]')!;
+  const spy = () => {
+    const y = scrollY + innerHeight * 0.35;
+    let current = sections[0]?.id;
+    sections.forEach((s) => { if (s.offsetTop <= y) current = s.id; });
+    links.forEach((a) => {
+      const on = a.dataset.spy === current; a.classList.toggle('active', on);
+      if (on && a.parentElement) a.parentElement.parentElement!.scrollTo({ left: a.offsetLeft - 40, behavior: 'smooth' });
+    });
+    const first = sections[0].offsetTop, last = sections[sections.length - 1];
+    const p = Math.min(1, Math.max(0, (scrollY - first + innerHeight * 0.35) / (last.offsetTop + last.offsetHeight - first)));
+    nav.style.setProperty('--p', String(p));
+  };
+  addEventListener('scroll', spy, { passive: true }); spy();
+
+  // Only one accordion item open at a time
+  const acc = document.querySelectorAll<HTMLDetailsElement>('[data-acc] details');
+  acc.forEach((d) => d.addEventListener('toggle', () => { if (d.open) acc.forEach((o) => { if (o !== d) o.open = false; }); }));
+</script>
